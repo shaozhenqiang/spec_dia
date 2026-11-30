@@ -1,17 +1,29 @@
 # spec_dia
 
-个人 Go 项目仓库。
+面向 Diameter 协议的智能模糊测试系统（Spec-driven Diameter Fuzzing）。
 
-## 目录结构
+Go 高性能协议引擎 + Python AI 服务（LLM/ML）+ Vue 3 前端 + Docker/K8s 部署。
+个人项目，同时作为毕业设计。
 
-```
-spec_dia/
-├── README.md
-└── ...
-```
+## 文档
 
-## 使用
+- [架构设计](docs/01-architecture.md)
+- [开发指南](docs/02-development-guide.md)
 
-```bash
-go mod init github.com/shaozhenqiang/spec_dia
-```
+## 技术栈
+
+| 层 | 技术 |
+|---|---|
+| 协议引擎 / 控制面 | Go、Gin、PostgreSQL、NATS JetStream |
+| AI 服务 | Python、FastAPI、LLM（OpenAI 兼容 API / vLLM / Ollama）、LightGBM |
+| 前端 | Vue 3、TypeScript、Vite、Element Plus、ECharts |
+| 部署 | Docker Compose（开发）、Kubernetes + Helm（生产） |
+| 可观测性 | Prometheus、Grafana、Loki |
+
+## 快速开始
+
+> 待 M0 工程骨架完成后补充。
+
+## License
+
+MIT
