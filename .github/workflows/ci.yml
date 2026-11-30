@@ -48,7 +48,8 @@ jobs:
           go-version: '1.26'
       - name: Build
         run: |
-          for m in ./pkg/diameter ./services/api ./services/fuzzer; do
+          (cd ./pkg/diameter && go build ./...)
+          for m in ./services/api ./services/fuzzer; do
             echo "== $m"
-            (cd "$m" && go build ./...)
+            (cd "$m" && go build -o bin/ ./...)
           done

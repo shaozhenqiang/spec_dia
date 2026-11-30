@@ -4,6 +4,8 @@ SHELL := /bin/bash
 GO ?= go
 LINTER ?= golangci-lint
 MODULES := ./pkg/diameter ./services/api ./services/fuzzer
+LIB_MODULES := ./pkg/diameter
+APP_MODULES := ./services/api ./services/fuzzer
 
 .PHONY: help
 help:
@@ -21,7 +23,8 @@ help:
 
 .PHONY: build test test-race fmt vet lint
 build:
-> @for m in $(MODULES); do echo "== $$m"; (cd $$m && $(GO) build ./...) || exit 1; done
+> @for m in $(LIB_MODULES); do echo "== $$m"; (cd $$m && $(GO) build ./...) || exit 1; done
+> @for m in $(APP_MODULES); do echo "== $$m"; (cd $$m && $(GO) build -o bin/ ./...) || exit 1; done
 
 test:
 > @for m in $(MODULES); do echo "== $$m"; (cd $$m && $(GO) test ./...) || exit 1; done
