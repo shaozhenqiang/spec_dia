@@ -1,4 +1,4 @@
-# 编译产物
+# Go
 /bin/
 /dist/
 *.exe
@@ -6,27 +6,44 @@
 *.dll
 *.so
 *.dylib
-
-# 测试与覆盖率
 *.test
 *.out
 coverage.html
 coverage.xml
-
-# 依赖
 /vendor/
 
-# IDE / 编辑器
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+web/dist/
+web/.vite/
+
+# IDE / editor
 .idea/
 .vscode/
 *.swp
+*.swo
 
-# 系统文件
+# OS
 .DS_Store
 Thumbs.db
 
-# 环境变量与密钥
+# Environment and secrets
 .env
 .env.*
+!.env.example
 *.pem
 *.key
+
+# Runtime artifacts
+artifacts/
+*.log
