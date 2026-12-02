@@ -11,6 +11,7 @@ APP_MODULES := ./services/api ./services/fuzzer
 help:
 > @echo "spec_dia - targets"
 > @echo "  build       编译所有模块"
+> @echo "  check-env   检查本机开发环境（Go / golangci-lint / Docker / Python / Node）"
 > @echo "  test        运行所有测试"
 > @echo "  test-race   竞态检测"
 > @echo "  lint        golangci-lint"
@@ -21,7 +22,10 @@ help:
 > @echo "  docker-up   启动基础设施（需要 Docker）"
 > @echo "  docker-down 停止基础设施"
 
-.PHONY: build test test-race fmt vet lint
+.PHONY: check-env build test test-race fmt vet lint
+check-env:
+> @./scripts/check-env.sh $(ARGS)
+
 build:
 > @for m in $(LIB_MODULES); do echo "== $$m"; (cd $$m && $(GO) build ./...) || exit 1; done
 > @for m in $(APP_MODULES); do echo "== $$m"; (cd $$m && $(GO) build -o bin/ ./...) || exit 1; done

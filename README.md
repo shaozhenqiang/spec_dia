@@ -24,6 +24,9 @@ Go 高性能协议引擎 + Python AI 服务（LLM/ML）+ Vue 3 前端 + Docker/K
 ## 快速开始
 
 ```bash
+# 检查本机环境（Go / golangci-lint / Docker / Python / Node，可选依赖缺失只告警）
+make check-env            # 传参：make check-env ARGS="--quick --no-network"
+
 # 构建 / 测试 / lint
 make build
 make test

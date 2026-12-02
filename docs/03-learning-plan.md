@@ -55,10 +55,10 @@
 
 **过关标准**
 
-- [ ] `make build` 通过
-- [ ] `make test` 通过（含 `-race`）
-- [ ] `make lint` 零告警
-- [ ] `make vet` 通过
+- [x] `make build` 通过
+- [x] `make test` 通过（含 `-race`）
+- [x] `make lint` 零告警
+- [x] `make vet` 通过
 - [ ] CI 在 GitHub 上全绿
 - [ ] 能解释 `go.work`、Makefile、CI 每个文件的作用
 - [ ] 写了第一篇 devlog

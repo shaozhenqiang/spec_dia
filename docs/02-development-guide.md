@@ -54,11 +54,34 @@
 ### 3.1 任务
 
 - 安装：Go 1.23+、Python 3.11+、Node 20+、Docker、Make、golangci-lint
+- 环境自检：`make check-env`（`scripts/check-env.sh`，检查 Go 版本/workspace/编译测试、golangci-lint、Docker、Python、Node、端口与网络）
 - 建立目录结构与 `go.work`
-- `Makefile`：`dev / test / lint / build / docker-up / docker-down`
+- `Makefile`：`check-env / dev / test / lint / build / docker-up / docker-down`
 - `docker-compose.yml`：postgres、nats（先只起基础设施）
 - GitHub Actions：lint + test + build（仓库是 public，Actions 可用）
 - ADR 模板 `docs/adr/0000-template.md`
+
+本机安装速查（Ubuntu 22.04；装完用 `make check-env` 复核，每条告警都带修复提示）：
+
+```bash
+# golangci-lint（与 CI 同版本）；$(go env GOPATH)/bin 必须在 PATH 中
+go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
+
+# Docker + Compose v2（需要 sudo）；加入 docker 组后要重新登录
+sudo apt install -y docker.io docker-compose-v2
+sudo usermod -aG docker $USER
+# Docker Hub 直连不通时配置镜像加速
+sudo tee /etc/docker/daemon.json >/dev/null <<'EOF'
+{ "registry-mirrors": ["https://docker.m.daocloud.io", "https://docker.1ms.run", "https://docker.xuanyuan.me"] }
+EOF
+sudo systemctl restart docker && docker run --rm hello-world
+
+# Python：本机已有 miniconda，给项目建独立环境（AI 服务 M5 才用到）
+conda create -n spec_dia python=3.12 && conda activate spec_dia
+
+# Node：仓库根目录有 .nvmrc，nvm 会按它选择版本
+nvm install   # 首次；之后进入仓库执行 nvm use
+```
 
 ### 3.2 目录结构
 

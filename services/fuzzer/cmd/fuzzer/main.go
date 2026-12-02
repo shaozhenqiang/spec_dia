@@ -6,30 +6,47 @@ package main
 
 import (
 	"fmt"
+	"io"
 	"os"
 )
 
-const usage = `spec_dia fuzzer
+const (
+	usage = `spec_dia fuzzer
 
 Usage:
   fuzzer version
   fuzzer run --target <host:port>   (not implemented until M2)
 `
+	version = "spec_dia fuzzer 0.1.0"
+)
+
+// run is the testable entry point: args excludes the program name, output goes
+// to stdout, and the exit code is returned instead of calling os.Exit.
+func run(args []string, stdout io.Writer) int {
+	if len(args) == 0 {
+		printf(stdout, "%s", usage)
+		return 0
+	}
+
+	switch args[0] {
+	case "version":
+		printf(stdout, "%s\n", version)
+		return 0
+	case "run":
+		printf(stdout, "fuzzer run: not implemented until M2\n")
+		return 1
+	default:
+		printf(stdout, "%s", usage)
+		return 2
+	}
+}
+
+// printf writes to w. A failed write to a CLI's stdout is not actionable, so
+// the error is deliberately dropped.
+func printf(w io.Writer, format string, args ...any) {
+	_, _ = fmt.Fprintf(w, format, args...)
+}
 
 func main() {
-	if len(os.Args) < 2 {
-		fmt.Print(usage)
-		return
-	}
-
-	switch os.Args[1] {
-	case "version":
-		fmt.Println("spec_dia fuzzer 0.1.0")
-	case "run":
-		fmt.Println("fuzzer run: not implemented until M2")
-		os.Exit(1)
-	default:
-		fmt.Print(usage)
-		os.Exit(2)
-	}
+	os.Exit(run(os.Args[1:], os.Stdout))
 }
